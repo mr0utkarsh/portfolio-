@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Utkarsh Giri — BCA Student, Web Developer, Python & AI Enthusiast.">
+
+    <meta name="author" content="Utkarsh Giri">
+
+    <title>Utkarsh Giri | Developer Portfolio</title>
+
+    <style>
+        /* =========================================================
+           ROOT
+        ========================================================= */
+
+        :root {
+            --bg: #07090d;
+            --bg-2: #0b0f16;
+            --surface: rgba(18, 23, 33, 0.72);
+            --surface-solid: #111722;
+
+            --border: rgba(255,255,255,0.08);
+            --border-hover: rgba(255,255,255,0.16);
+
+            --text: #f5f7fb;
+            --text-soft: #c4cad5;
+            --muted: #8791a2;
+
+            --purple: #8b5cf6;
+            --blue: #38bdf8;
+            --cyan: #22d3ee;
+
+            --gradient: linear-gradient(
+                135deg,
+                #8b5cf6 0%,
+                #6366f1 45%,
+                #22d3ee 100%
+            );
+
+            --max-width: 1180px;
+            --radius: 22px;
+
+            --shadow:
+                0 25px 80px rgba(0,0,0,0.35);
+        }
+
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                Inter,
+                ui-sans-serif,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            color: var(--text);
+            background:
+                radial-gradient(
+                    circle at 15% 10%,
+                    rgba(139,92,246,0.12),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(34,211,238,0.08),
+                    transparent 25%
+                ),
+                var(--bg);
+
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+
+            position: fixed;
+            inset: 0;
+
+            pointer-events: none;
+            z-index: -1;
+
+            opacity: 0.025;
+
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,0.5) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.5) 1px,
+                    transparent 1px
+                );
+
+            background-size: 45px 45px;
+
+            mask-image:
+                linear-gradient(
+                    to bottom,
+                    black,
+                    transparent 75%
+                );
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+
+        /* =========================================================
+           COMMON
+        ========================================================= */
+
+        .container {
+            width: min(
+                calc(100% - 40px),
+                var(--max-width)
+            );
+
+            margin: auto;
+        }
+
+        .section {
+            padding: 110px 0;
+        }
+
+        .section-heading {
+            max-width: 720px;
+            margin-bottom: 50px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+
+            color: #a99cff;
+
+            font-size: 0.75rem;
+            font-weight: 800;
+
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+
+            margin-bottom: 15px;
+        }
+
+        .eyebrow::before {
+            content: "";
+
+            width: 28px;
+            height: 1px;
+
+            background: var(--gradient);
+        }
+
+        .section-title {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+
+            line-height: 1.05;
+            letter-spacing: -0.055em;
+
+            margin-bottom: 17px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            max-width: 650px;
+        }
+
+        .gradient-text {
+            color: transparent;
+
+            background: var(--gradient);
+
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+
+        /* =========================================================
+           NAVBAR
+        ========================================================= */
+
+        .navbar {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+            right: 0;
+
+            height: 78px;
+
+            z-index: 999;
+
+            border-bottom: 1px solid transparent;
+
+            transition:
+                background 0.3s ease,
+                border-color 0.3s ease,
+                backdrop-filter 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(7,9,13,0.78);
+
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+
+            border-color: var(--border);
+        }
+
+        .nav-container {
+            height: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 850;
+
+            letter-spacing: -0.04em;
+        }
+
+        .logo span {
+            color: var(--purple);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+
+            font-size: 0.82rem;
+            font-weight: 650;
+
+            padding: 9px 12px;
+
+            border-radius: 10px;
+
+            transition:
+                color 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+            background: rgba(255,255,255,0.055);
+        }
+
+        .menu-button {
+            display: none;
+
+            width: 42px;
+            height: 42px;
+
+            color: white;
+
+            background: rgba(255,255,255,0.04);
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+
+            padding: 145px 0 90px;
+
+            position: relative;
+        }
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 420px;
+            height: 420px;
+
+            right: -180px;
+            top: 120px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(139,92,246,0.12),
+                    transparent 65%
+                );
+
+            filter: blur(20px);
+
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1.15fr)
+                minmax(340px, 0.85fr);
+
+            gap: 70px;
+
+            align-items: center;
+        }
+
+        .availability {
+            display: inline-flex;
+
+            align-items: center;
+            gap: 9px;
+
+            padding: 7px 12px;
+
+            margin-bottom: 25px;
+
+            border-radius: 999px;
+
+            background: rgba(255,255,255,0.035);
+
+            border: 1px solid var(--border);
+
+            color: var(--text-soft);
+
+            font-size: 0.75rem;
+            font-weight: 650;
+        }
+
+        .availability-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #4ade80;
+
+            box-shadow:
+                0 0 0 4px rgba(74,222,128,0.08),
+                0 0 15px rgba(74,222,128,0.6);
+        }
+
+        .hero-title {
+            font-size: clamp(
+                3.6rem,
+                8vw,
+                6.8rem
+            );
+
+            line-height: 0.91;
+
+            letter-spacing: -0.085em;
+
+            margin-bottom: 25px;
+        }
+
+        .hero-title .line {
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(
+                1.1rem,
+                2vw,
+                1.4rem
+            );
+
+            color: var(--text-soft);
+
+            font-weight: 650;
+
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            max-width: 650px;
+
+            color: var(--muted);
+
+            font-size: 1rem;
+
+            line-height: 1.85;
+
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 11px;
+        }
+
+        .button {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            min-height: 48px;
+
+            padding: 0 19px;
+
+            border-radius: 12px;
+
+            font-size: 0.83rem;
+            font-weight: 750;
+
+            border: 1px solid var(--border);
+
+            transition:
+                transform 0.25s ease,
+                border-color 0.25s ease,
+                background 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+        }
+
+        .button-primary {
+            border: none;
+
+            color: white;
+
+            background: var(--gradient);
+
+            box-shadow:
+                0 12px 35px rgba(99,102,241,0.22);
+        }
+
+        .button-primary:hover {
+            box-shadow:
+                0 18px 45px rgba(99,102,241,0.35);
+        }
+
+        .button-secondary {
+            background: rgba(255,255,255,0.035);
+
+            color: var(--text-soft);
+        }
+
+        .button-secondary:hover {
+            color: white;
+
+            border-color:
+                rgba(139,92,246,0.35);
+
+            background:
+                rgba(139,92,246,0.07);
+        }
+
+
+        /* =========================================================
+           HERO CODE CARD
+        ========================================================= */
+
+        .hero-right {
+            position: relative;
+
+            display: flex;
+            justify-content: center;
+        }
+
+        .code-window {
+            width: 100%;
+            max-width: 455px;
+
+            overflow: hidden;
+
+            border:
+                1px solid rgba(255,255,255,0.09);
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(21,27,39,0.94),
+                    rgba(10,14,22,0.92)
+                );
+
+            box-shadow: var(--shadow);
+
+            transform:
+                perspective(1000px)
+                rotateY(-5deg)
+                rotateX(2deg);
+
+            transition:
+                transform 0.5s ease,
+                border-color 0.5s ease;
+        }
+
+        .code-window:hover {
+            transform:
+                perspective(1000px)
+                rotateY(0deg)
+                rotateX(0deg)
+                translateY(-5px);
+
+            border-color:
+                rgba(139,92,246,0.3);
+        }
+
+        .window-header {
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 16px;
+
+            border-bottom:
+                1px solid var(--border);
+        }
+
+        .window-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .window-dot {
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #394252;
+        }
+
+        .window-name {
+            margin-left: 13px;
+
+            color: #697589;
+
+            font-size: 0.7rem;
+
+            font-family:
+                "SFMono-Regular",
+                Consolas,
+                monospace;
+        }
+
+        .code-content {
+            padding: 28px 26px 32px;
+
+            font-family:
+                "SFMono-Regular",
+                Consolas,
+                monospace;
+
+            font-size: 0.8rem;
+
+            line-height: 2;
+        }
+
+        .code-line {
+            white-space: nowrap;
+        }
+
+        .code-indent {
+            padding-left: 22px;
+        }
+
+        .code-indent-2 {
+            padding-left: 44px;
+        }
+
+        .purple {
+            color: #b9a7ff;
+        }
+
+        .blue {
+            color: #7dd3fc;
+        }
+
+        .green {
+            color: #86efac;
+        }
+
+        .orange {
+            color: #fbbf78;
+        }
+
+        .code-white {
+            color: #e7ebf2;
+        }
+
+        .comment {
+            color: #566275;
+        }
+
+        .floating-label {
+            position: absolute;
+
+            padding: 11px 14px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 12px;
+
+            background:
+                rgba(12,16,24,0.9);
+
+            backdrop-filter: blur(14px);
+
+            color: var(--text-soft);
+
+            font-size: 0.7rem;
+            font-weight: 650;
+
+            box-shadow:
+                0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .floating-label.one {
+            left: -30px;
+            top: 18%;
+        }
+
+        .floating-label.two {
+            right: -25px;
+            bottom: 16%;
+        }
+
+
+        /* =========================================================
+           ABOUT
+        ========================================================= */
+
+        .about-grid {
+            display: grid;
+
+            grid-template-columns:
+                0.75fr 1.25fr;
+
+            gap: 70px;
+
+            align-items: start;
+        }
+
+        .about-card {
+            padding: 28px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: var(--radius);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(139,92,246,0.08),
+                    rgba(34,211,238,0.025)
+                );
+        }
+
+        .about-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+        }
+
+        .about-card p {
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        .education-box {
+            margin-top: 25px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid var(--border);
+        }
+
+        .education-box strong {
+            display: block;
+
+            font-size: 0.9rem;
+
+            margin-bottom: 4px;
+        }
+
+        .education-box span {
+            color: var(--muted);
+            font-size: 0.78rem;
+        }
+
+        .about-text p {
+            color: var(--muted);
+
+            line-height: 1.9;
+
+            margin-bottom: 19px;
+        }
+
+
+        /* =========================================================
+           SKILLS
+        ========================================================= */
+
+        .skills-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 14px;
+        }
+
+        .skill-card {
+            min-height: 210px;
+
+            padding: 23px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 18px;
+
+            background: var(--surface);
+
+            transition:
+                transform 0.3s ease,
+                border-color 0.3s ease,
+                background 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+
+            border-color:
+                rgba(139,92,246,0.3);
+
+            background:
+                rgba(139,92,246,0.045);
+        }
+
+        .skill-icon {
+            width: 42px;
+            height: 42px;
+
+            display: grid;
+            place-items: center;
+
+            margin-bottom: 17px;
+
+            color: #b9a7ff;
+
+            background:
+                rgba(139,92,246,0.09);
+
+            border-radius: 12px;
+        }
+
+        .skill-card h3 {
+            font-size: 0.92rem;
+
+            margin-bottom: 13px;
+        }
+
+        .skill-tags {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 6px;
+
+            list-style: none;
+        }
+
+        .skill-tags li {
+            padding: 5px 8px;
+
+            color: #aeb7c6;
+
+            background:
+                rgba(255,255,255,0.035);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 7px;
+
+            font-size: 0.67rem;
+        }
+
+
+        /* =========================================================
+           EXPERIENCE
+        ========================================================= */
+
+        .experience-card {
+            padding: 35px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: var(--radius);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(139,92,246,0.07),
+                    transparent 45%
+                ),
+                var(--surface);
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .experience-card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 220px;
+            height: 220px;
+
+            right: -100px;
+            top: -100px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(34,211,238,0.05);
+
+            filter: blur(25px);
+        }
+
+        .experience-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 25px;
+
+            margin-bottom: 26px;
+        }
+
+        .company-name {
+            color: #a99cff;
+
+            font-size: 0.72rem;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.13em;
+
+            margin-bottom: 7px;
+        }
+
+        .experience-header h3 {
+            font-size: 1.45rem;
+
+            margin-bottom: 5px;
+        }
+
+        .role {
+            color: var(--muted);
+
+            font-size: 0.9rem;
+        }
+
+        .date-badge {
+            height: fit-content;
+
+            white-space: nowrap;
+
+            padding: 7px 10px;
+
+            color: #bfc8d5;
+
+            border:
+                1px solid var(--border);
+
+            background:
+                rgba(255,255,255,0.035);
+
+            border-radius: 9px;
+
+            font-size: 0.72rem;
+        }
+
+        .experience-description {
+            max-width: 850px;
+
+            color: var(--muted);
+
+            line-height: 1.85;
+
+            margin-bottom: 20px;
+        }
+
+        .task-box {
+            padding: 17px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 13px;
+
+            background:
+                rgba(255,255,255,0.025);
+        }
+
+        .task-box strong {
+            display: block;
+
+            color: var(--text);
+
+            font-size: 0.84rem;
+
+            margin-bottom: 4px;
+        }
+
+        .task-box span {
+            color: var(--muted);
+
+            font-size: 0.82rem;
+        }
+
+
+                <!-- =====================================================
+             PROJECTS
+        ====================================================== -->
+
+        <section class="section" id="projects">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <div class="eyebrow">
+                        Projects
+                    </div>
+
+                    <h2 class="section-title">
+
+                        Things I've
+                        <span class="gradient-text">
+                            built.
+                        </span>
+
+                    </h2>
+
+                    <p class="section-description">
+                        A selection of completed projects and
+                        projects currently in development.
+                    </p>
+
+                </div>
+
+                <div class="projects-grid">
+
+                    <!-- PROJECT 01 -->
+
+                    <article class="project-card reveal">
+
+                        <div class="project-number">
+                            01 / WEB DEVELOPMENT
+                        </div>
+
+                        <h3>
+                            InAmigos NGO Awareness Webpage
+                        </h3>
+
+                        <p>
+                            NGO awareness webpage created for
+                            InAmigos Foundation as Internship Task 1.
+                            The webpage presents the NGO, its projects,
+                            social impact, visuals, gallery and
+                            call-to-action.
+                        </p>
+
+                        <div class="project-tags">
+
+                            <span class="project-tag">HTML</span>
+                            <span class="project-tag">CSS</span>
+
+                        </div>
+
+                        <div class="project-footer">
+
+                            <span class="project-status">
+                                Completed
+                            </span>
+
+                            <div class="project-actions">
+
+                                <a
+                                    class="icon-button"
+                                    href="https://mr0utkarsh.github.io/InAmigos-Pro-Awareness/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Open live project"
+                                >
+                                    <svg
+                                        width="17"
+                                        height="17"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                    >
+                                        <path d="M14 3h7v7"/>
+                                        <path d="M10 14L21 3"/>
+                                        <path d="M21 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h6"/>
+                                    </svg>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROJECT 02 -->
+
+                    <article class="project-card reveal">
+
+                        <div class="project-number">
+                            02 / PYTHON
+                        </div>
+
+                        <h3>
+                            UG Snake 2.0
+                        </h3>
+
+                        <p>
+                            A Python and Pygame based Snake game
+                            project.
+                        </p>
+
+                        <div class="project-tags">
+
+                            <span class="project-tag">
+                                Python
+                            </span>
+
+                            <span class="project-tag">
+                                Pygame
+                            </span>
+
+                        </div>
+
+                        <div class="project-footer">
+
+                            <span class="project-status">
+                                Completed
+                            </span>
+
+                            <div class="project-actions">
+
+                                <a
+                                    class="icon-button"
+                                    href="https://github.com/mr0utkarsh/UG-Snake-2.0"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Open GitHub repository"
+                                >
+                                    <svg
+                                        width="18"
+                                        height="18"
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.2-3.1-.12-.3-.52-1.47.11-3.06 0 0 .98-.31 3.2 1.18a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.18 3.2-1.18.63 1.59.23 2.76.11 3.06.75.81 1.2 1.84 1.2 3.1 0 4.43-2.7 5.41-5.27 5.7.41.36.78 1.08.78 2.18v3.23c0 .3.21.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
+                                        />
+                                    </svg>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROJECT 03 -->
+
+                    <article class="project-card reveal">
+
+                        <div class="project-number">
+                            03 / PROGRAMMING
+                        </div>
+
+                        <h3>
+                            Calculator App
+                        </h3>
+
+                        <p>
+                            A personal programming project focused
+                            on creating a calculator application.
+                        </p>
+
+                        <div class="project-tags">
+
+                            <span class="project-tag">
+                                Programming
+                            </span>
+
+                        </div>
+
+                        <div class="project-footer">
+
+                            <span class="project-status">
+                                Completed
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROJECT 04 -->
+
+                    <article class="project-card reveal">
+
+                        <div class="project-number">
+                            04 / AI · IN DEVELOPMENT
+                        </div>
+
+                        <h3>
+                            ZERA — Your New Era of Learning
+                        </h3>
+
+                        <p>
+                            A planned free AI-based student learning
+                            platform focused on syllabus analysis,
+                            study resources, exam preparation,
+                            doubt solving and personalised learning.
+                        </p>
+
+                        <div class="project-tags">
+
+                            <span class="project-tag">AI</span>
+                            <span class="project-tag">Generative AI</span>
+                            <span class="project-tag">Education</span>
+
+                        </div>
+
+                        <div class="project-footer">
+
+                            <span class="project-status development">
+                                In Development
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+              <!-- =====================================================
+             EXPERIENCE
+        ====================================================== -->
+
+        <section class="section" id="experience">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <div class="eyebrow">
+                        Experience
+                    </div>
+
+                    <h2 class="section-title">
+                        My professional
+                        <span class="gradient-text">
+                            journey.
+                        </span>
+                    </h2>
+
+                    <p class="section-description">
+                        My current internship experience and
+                        practical development work.
+                    </p>
+
+                </div>
+
+
+                <div class="experience-card reveal">
+
+                    <div class="experience-top">
+
+                        <div>
+
+                            <span class="experience-label">
+                                INTERNSHIP
+                            </span>
+
+                            <h3>
+                                Web Developer Intern
+                            </h3>
+
+                            <p class="company-name">
+                                InAmigos Foundation
+                            </p>
+
+                        </div>
+
+                        <div class="experience-date">
+                            10 Aug 2026 — 23 Aug 2026
+                        </div>
+
+                    </div>
+
+
+                    <div class="experience-content">
+
+                        <div class="timeline-line"></div>
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="experience-description">
+
+                            <p>
+                                Selected for the Web Developer Intern
+                                position at InAmigos Foundation.
+                            </p>
+
+                            <p>
+                                Internship Task 1:
+                                Created an NGO awareness webpage
+                                for InAmigos Foundation using HTML
+                                and CSS.
+                            </p>
+
+                            <div class="experience-meta">
+
+                                <span>
+                                    Mainly Remote
+                                </span>
+
+                                <span>
+                                    Flexible Hours
+                                </span>
+
+                                <span>
+                                    Unpaid Internship
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             CERTIFICATES
+        ====================================================== -->
+
+        <section class="section" id="certificates">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <div class="eyebrow">
+                        Certificates
+                    </div>
+
+                    <h2 class="section-title">
+                        Learning through
+                        <span class="gradient-text">
+                            continuous growth.
+                        </span>
+                    </h2>
+
+                </div>
+
+
+                <div class="certificates-grid">
+
+
+                    <article class="certificate-card reveal">
+
+                        <div class="certificate-icon">
+
+                            <svg
+                                width="26"
+                                height="26"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                            >
+                                <path d="M4 4h16v16H4z"/>
+                                <path d="M8 8h8"/>
+                                <path d="M8 12h8"/>
+                                <path d="M8 16h5"/>
+                            </svg>
+
+                        </div>
+
+
+                        <div class="certificate-content">
+
+                            <span class="certificate-type">
+                                VALUE ADDED COURSE
+                            </span>
+
+                            <h3>
+                                Python Full Stack Development
+                            </h3>
+
+                            <p>
+                                One Week Value Added Course
+                                conducted by UIET, CSJM University.
+                            </p>
+
+                            <span class="certificate-issuer">
+                                Certified by NIELIT
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <article class="certificate-card reveal">
+
+                        <div class="certificate-icon">
+
+                            <svg
+                                width="26"
+                                height="26"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                            >
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M5 21c0-3.3 3.1-6 7-6s7 2.7 7 6"/>
+                            </svg>
+
+                        </div>
+
+
+                        <div class="certificate-content">
+
+                            <span class="certificate-type">
+                                SKILL INDIA
+                            </span>
+
+                            <h3>
+                                Yuva AI for All (Hindi)
+                            </h3>
+
+                            <p>
+                                AI-focused learning certification
+                                under Skill India.
+                            </p>
+
+                            <span class="certificate-issuer">
+                                NSQF Level 2
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             EDUCATION
+        ====================================================== -->
+
+        <section class="section" id="education">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <div class="eyebrow">
+                        Education
+                    </div>
+
+                    <h2 class="section-title">
+                        Academic
+                        <span class="gradient-text">
+                            background.
+                        </span>
+                    </h2>
+
+                </div>
+
+
+                <div class="education-card reveal">
+
+                    <div class="education-icon">
+
+                        <svg
+                            width="30"
+                            height="30"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                        >
+                            <path d="M2 10l10-5 10 5-10 5L2 10Z"/>
+                            <path d="M6 12v5c3 2 9 2 12 0v-5"/>
+                            <path d="M22 10v6"/>
+                        </svg>
+
+                    </div>
+
+
+                    <div class="education-details">
+
+                        <span class="education-status">
+                            CURRENTLY PURSUING
+                        </span>
+
+                        <h3>
+                            Bachelor of Computer Applications
+                            (BCA)
+                        </h3>
+
+                        <p>
+                            Chhatrapati Shahu Ji Maharaj University
+                            (CSJMU), Kanpur
+                        </p>
+
+                        <div class="education-meta">
+
+                            <span>
+                                3rd Year
+                            </span>
+
+                            <span>
+                                5th Semester
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             CONTACT
+        ====================================================== -->
+
+        <section class="section contact-section" id="contact">
+
+            <div class="container">
+
+                <div class="contact-card reveal">
+
+                    <div class="contact-glow"></div>
+
+
+                    <div class="contact-content">
+
+                        <div class="eyebrow">
+                            Contact
+                        </div>
+
+                        <h2 class="contact-title">
+
+                            Let's connect and
+                            <span class="gradient-text">
+                                build.
+                            </span>
+
+                        </h2>
+
+                        <p>
+                            I'm interested in web development,
+                            Python, AI and Generative AI.
+                            You can find me on GitHub and LinkedIn.
+                        </p>
+
+
+                        <div class="contact-buttons">
+
+                            <a
+                                href="https://github.com/mr0utkarsh"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="primary-button"
+                            >
+
+                                <svg
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="currentColor"
+                                >
+                                    <path
+                                        d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.2-3.1-.12-.3-.52-1.47.11-3.06 0 0 .98-.31 3.2 1.18a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.18 3.2-1.18.63 1.59.23 2.76.11 3.06.75.81 1.2 1.84 1.2 3.1 0 4.43-2.7 5.41-5.27 5.7.41.36.78 1.08.78 2.18v3.23c0 .3.21.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
+                                    />
+                                </svg>
+
+                                GitHub
+
+                            </a>
+
+
+                            <a
+                                href="https://linkedin.com/in/utkarsh-giri-00300a331"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="secondary-button"
+                            >
+
+                                <svg
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="currentColor"
+                                >
+                                    <path
+                                        d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0ZM.5 8h4.9v15H.5V8Zm7.5 0h4.7v2.05h.07c.65-1.23 2.24-2.52 4.61-2.52 4.93 0 5.84 3.25 5.84 7.48V23h-4.9v-7.08c0-1.69-.03-3.86-2.35-3.86-2.35 0-2.71 1.84-2.71 3.74V23H8V8Z"
+                                    />
+                                </svg>
+
+                                LinkedIn
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+
+    <footer class="footer">
+
+        <div class="container footer-inner">
+
+            <div class="footer-brand">
+
+                <span class="footer-logo">
+                    UG<span>.</span>
+                </span>
+
+                <span>
+                    Utkarsh Giri
+                </span>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a
+                    href="https://github.com/mr0utkarsh"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub
+                </a>
+
+                <a
+                    href="https://linkedin.com/in/utkarsh-giri-00300a331"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+            <div class="footer-copy">
+
+                © 2026 Utkarsh Giri
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================== -->
+
+    <script>
+
+        /* Mobile navigation */
+
+        const menuButton =
+            document.querySelector(".menu-button");
+
+        const mobileMenu =
+            document.querySelector(".mobile-menu");
+
+        const mobileLinks =
+            document.querySelectorAll(".mobile-menu a");
+
+
+        if (menuButton && mobileMenu) {
+
+            menuButton.addEventListener(
+                "click",
+                () => {
+
+                    mobileMenu.classList.toggle(
+                        "active"
+                    );
+
+                    menuButton.classList.toggle(
+                        "active"
+                    );
+
+                }
+            );
+
+        }
+
+
+        mobileLinks.forEach(
+            link => {
+
+                link.addEventListener(
+                    "click",
+                    () => {
+
+                        mobileMenu.classList.remove(
+                            "active"
+                        );
+
+                        menuButton.classList.remove(
+                            "active"
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+
+        /* Scroll reveal animation */
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+
+        const revealObserver =
+            new IntersectionObserver(
+                entries => {
+
+                    entries.forEach(
+                        entry => {
+
+                            if (
+                                entry.isIntersecting
+                            ) {
+
+                                entry.target.classList.add(
+                                    "visible"
+                                );
+
+                                revealObserver.unobserve(
+                                    entry.target
+                                );
+
+                            }
+
+                        }
+                    );
+
+                },
+                {
+                    threshold: 0.12
+                }
+            );
+
+
+        revealElements.forEach(
+            element => {
+
+                revealObserver.observe(
+                    element
+                );
+
+            }
+        );
+
+
+
+        /* Navbar background on scroll */
+
+        const navbar =
+            document.querySelector(".navbar");
+
+
+        window.addEventListener(
+            "scroll",
+            () => {
+
+                if (
+                    window.scrollY > 30
+                ) {
+
+                    navbar.classList.add(
+                        "scrolled"
+                    );
+
+                } else {
+
+                    navbar.classList.remove(
+                        "scrolled"
+                    );
+
+                }
+
+            }
+        );
+
+
+
+        /* Current year */
+
+        const yearElement =
+            document.querySelector(
+                ".footer-copy"
+            );
+
+
+        if (yearElement) {
+
+            yearElement.textContent =
+                "© " +
+                new Date().getFullYear() +
+                " Utkarsh Giri";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
